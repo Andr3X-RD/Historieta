@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historieta - Orden y Limpieza en el Trabajo</title>
+  <style>
+    /* Estilos generales */
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Página de presentación */
+    .presentacion {
+      height: 100vh;
+      background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .titulo-container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      margin-bottom: 40px;
+      max-width: 800px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .titulo {
+      color: #1565c0;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .subtitulo {
+      color: #2e7d32;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .boton-siguiente {
+      background: linear-gradient(to right, #2196f3, #1565c0);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+      position: relative;
+      z-index: 2;
+      animation: pulse 2s infinite;
+    }
+
+    .boton-siguiente:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(33, 150, 243, 0.6);
+    }
+
+    /* Elementos decorativos */
+    .elemento-decorativo {
+      position: absolute;
+      z-index: 1;
+    }
+
+    .elemento1 {
+      width: 100px;
+      height: 100px;
+      background: url('https://cdn-icons-png.flaticon.com/512/3063/3063822.png') no-repeat center/contain;
+      top: 10%;
+      left: 5%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .elemento2 {
+      width: 120px;
+      height: 120px;
+      background: url('https://cdn-icons-png.flaticon.com/512/3063/3063816.png') no-repeat center/contain;
+      top: 15%;
+      right: 8%;
+      animation: float 7s ease-in-out infinite 1s;
+    }
+
+    .elemento3 {
+      width: 80px;
+      height: 80px;
+      background: url('https://cdn-icons-png.flaticon.com/512/3063/3063825.png') no-repeat center/contain;
+      bottom: 20%;
+      left: 10%;
+      animation: float 5s ease-in-out infinite 0.5s;
+    }
+
+    .elemento4 {
+      width: 90px;
+      height: 90px;
+      background: url('https://cdn-icons-png.flaticon.com/512/3063/3063819.png') no-repeat center/contain;
+      bottom: 15%;
+      right: 12%;
+      animation: float 6.5s ease-in-out infinite 1.5s;
+    }
+
+    /* Animaciones */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(5deg);
+      }
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    /* Página de historieta (oculta inicialmente) */
+    .historieta {
+      display: none;
+      background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1565c0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    .comic {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .panel img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .dialogo {
+      background: #e3f2fd;
+      border-left: 6px solid #2196f3;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .mensaje-final {
+      font-weight: bold;
+      color: #2e7d32;
+      background: #e8f5e9;
+      padding: 8px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-style: italic;
+      color: #555;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    .panel {
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .comic {
+        grid-template-columns: 1fr;
+      }
+      
+      .titulo {
+        font-size: 1.8rem;
+      }
+      
+      .subtitulo {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Página de presentación -->
+  <div class="presentacion" id="presentacion">
+    <div class="elemento-decorativo elemento1"></div>
+    <div class="elemento-decorativo elemento2"></div>
+    <div class="elemento-decorativo elemento3"></div>
+    <div class="elemento-decorativo elemento4"></div>
+    
+    <div class="titulo-container">
+      <h1 class="titulo">Historieta: Buenas Prácticas de Orden y Aseo en el Entorno Laboral</h1>
+      <p class="subtitulo">Presentado por: ANYARLI FABIANA RODRIGUEZ CRUZ</p>
+    </div>
+    
+    <button class="boton-siguiente" id="botonSiguiente">Siguiente</button>
+  </div>
+
+  <!-- Página de historieta -->
+  <div class="historieta" id="historieta">
+    <h1>Programa de Orden y Limpieza — SST</h1>
+
+    <div class="comic">
+
+      <!-- Escena 1 -->
+      <div class="panel">
+        <img src="https://img.freepik.com/vector-gratis/oficina-hogar-caos-freelance-concepto-fecha-limite-acerca-momento-final_1441-2065.jpg" alt="Escritorio desordenado" width="400">
+        <div class="dialogo">
+          <p><strong>Juan:</strong> ¡No encuentro los documentos entre tanto desorden!</p>
+        </div>
+        <p class="mensaje-final">🧩 Mantén tu área ordenada para evitar pérdidas y estrés.</p>
+      </div>
+
+      <!-- Escena 2 -->
+      <div class="panel">
+        <img src="https://www.shutterstock.com/image-photo/young-businessman-organizing-important-documents-260nw-2544222287.jpg" alt="Escritorio limpio" width="400">
+        <div class="dialogo">
+          <p><strong>Supervisor:</strong> ¡Excelente trabajo, Ana! Tu espacio refleja tu compromiso.</p>
+        </div>
+        <p class="mensaje-final">✨ La limpieza inspira eficiencia y bienestar.</p>
+      </div>
+
+      <!-- Escena 3 -->
+      <div class="panel">
+        <img src="https://www.shutterstock.com/image-vector/ecofriendly-concept-wet-dry-waste-260nw-1499939549.jpg" alt="Residuos separados">
+        <div class="dialogo">
+          <p><strong>Miguel:</strong> Cada cosa en su lugar... y los residuos también.</p>
+        </div>
+        <p class="mensaje-final">♻️ Clasificar residuos es cuidar el medio ambiente y tu salud.</p>
+      </div>
+
+      <!-- Escena 4 -->
+      <div class="panel">
+        <img src="https://www.shutterstock.com/image-photo/cleaner-woman-mopping-floor-office-260nw-2490418991.jpg" alt="Pasillo limpio">
+        <div class="dialogo">
+          <p><strong>Monica:</strong> Quité las cajas del pasillo, ahora todos podemos caminar seguros.</p>
+        </div>
+        <p class="mensaje-final">🚶 Pasillos despejados = cero accidentes.</p>
+      </div>
+
+      <!-- Escena 5 -->
+      <div class="panel">
+        <img src="https://letrerosaltorelieve.com/wp-content/uploads/2025/08/senaletica-de-oficina.webp" alt="Señales visibles">
+        <div class="dialogo">
+          <p><strong>Seguridad:</strong> Las señales claras ayudan a prevenir errores y caídas.</p>
+        </div>
+        <p class="mensaje-final">⚠️ Señaliza zonas de riesgo y manténlas visibles.</p>
+      </div>
+
+      <!-- Escena 6 -->
+      <div class="panel">
+        <img src="https://www.hola.com/horizon/original_aspect_ratio/04a8f829af3a-planificacion-decoracion-comedor-facil-limpieza-hola-03-a.jpg" alt="Limpieza del comedor">
+        <div class="dialogo">
+          <p><strong>Equipo SST:</strong> La limpieza también empieza en los espacios comunes.</p>
+        </div>
+        <p class="mensaje-final">🍽️ Un comedor limpio mejora la convivencia y salud.</p>
+      </div>
+
+      <!-- Escena 7 -->
+      <div class="panel">
+        <img src="https://cdn.prod.website-files.com/6449a16e7ac6581cc3733f07/653c2c3c011134a132239b7d_resize_materiales%20peligrosos.jpg" alt="Materiales peligrosos">
+        <div class="dialogo">
+          <p><strong>Manuel:</strong> Guardé los químicos en su lugar correcto.</p>
+        </div>
+        <p class="mensaje-final">🧴 La seguridad empieza con el orden de materiales peligrosos.</p>
+      </div>
+
+      <!-- Escena 8 -->
+      <div class="panel">
+        <img src="https://thumbs.dreamstime.com/b/filtros-de-aire-limpieza-un-t%C3%A9cnico-limpia-filtro-sucio-con-una-botella-aerosol-la-imagen-generada-por-ai-muestra-el-proceso-384317781.jpg" alt="Herramientas limpias">
+        <div class="dialogo">
+          <p><strong>Técnico:</strong> Limpio mis herramientas después de usarlas, así duran más.</p>
+        </div>
+        <p class="mensaje-final">🧰 Cuidar tus herramientas es cuidar tu trabajo.</p>
+      </div>
+
+      <!-- Escena 9 -->
+      <div class="panel">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb12YTyYdFvjGt29YB-ieS3uvReGgditklYA&s.jpg" alt="Trabajo en equipo">
+        <div class="dialogo">
+          <p><strong>Equipo:</strong> ¡El orden y la limpieza son responsabilidad de todos!</p>
+        </div>
+        <p class="mensaje-final">🤝 En equipo logramos un ambiente seguro y agradable.</p>
+      </div>
+
+      <!-- Escena 10 -->
+      <div class="panel">
+        <img src="https://www.shutterstock.com/image-photo/team-janitors-cleaning-office-260nw-2462537561.jpg" alt="Auditoría de limpieza">
+        <div class="dialogo">
+          <p><strong>Inspector SST:</strong> ¡Felicitaciones! Cumplen con el programa de orden y limpieza.</p>
+        </div>
+        <p class="mensaje-final">🏆 La mejora continua asegura un entorno laboral saludable.</p>
+      </div>
+
+    </div>
+
+    <footer>
+      Programa de Orden y Limpieza · Grupo de Seguridad y Salud en el Trabajo · 2025
+    </footer>
+  </div>
+
+  <script>
+    // JavaScript para la funcionalidad del botón
+    document.getElementById('botonSiguiente').addEventListener('click', function() {
+      // Ocultar la página de presentación
+      document.getElementById('presentacion').style.display = 'none';
+      
+      // Mostrar la página de historieta
+      document.getElementById('historieta').style.display = 'block';
+      
+      // Desplazar al inicio de la historieta
+      window.scrollTo(0, 0);
+    });
+  </script>
+
+</body>
+</html>
